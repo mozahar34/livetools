@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://livetool.github.io/freetools-bd/sitemap.xml

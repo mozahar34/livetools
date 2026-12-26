@@ -1,0 +1,6 @@
+{
+  "name": "LiveTool — Free Online Utilities & Support Hub",
+  "description": "High-precision client-side 22+ AI tools suite including AI Background Remover, 4K Image Enhancer, lossless image resizer/converter, multi-unit converters, and financial & health calculators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Background Remover — Free Private Browser Tool | LiveTool</title>
+  <meta name="description" content="Remove image backgrounds in your browser with zero server uploads. Includes Before/After comparison slider, hand and hair edge preservation controls, and transparent PNG export.">
+  <meta name="keywords" content="ai background remover, free background cutout, transparent png, browser background remover, remove bg alternative, edge hair hand preservation">
+  <meta name="author" content="LiveTool">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <!-- Google Search Console Verification Meta Slot -->
+  <meta name="google-site-verification" content="_5kDeY2UTUzw3iHhEzo_u7Had4nfN2mX9sJZAPNB5_U" />
+
+  <!-- Canonical & Multilingual Hreflang SEO Tags -->
+  <link rel="canonical" href="https://livetool.github.io/freetools-bd/ai-background-remover.html" />
+  <link rel="alternate" hreflang="en" href="https://livetool.github.io/freetools-bd/ai-background-remover.html" />
+  <link rel="alternate" hreflang="bn" href="https://livetool.github.io/freetools-bd/ai-background-remover.html?lang=bn" />
+  <link rel="alternate" hreflang="x-default" href="https://livetool.github.io/freetools-bd/ai-background-remover.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LiveTool" />
+  <meta property="og:url" content="https://livetool.github.io/freetools-bd/ai-background-remover.html" />
+  <meta property="og:title" content="AI Background Remover — Free Private Browser Tool | LiveTool" />
+  <meta property="og:description" content="Remove image backgrounds locally in your browser with Before/After preview, safe hand and hair edge controls, and transparent PNG download." />
+  <meta property="og:image" content="https://livetool.github.io/freetools-bd/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LiveTool — Free private browser-side tools and AI background remover" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="bn_BD" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Background Remover — Free Private Browser Tool | LiveTool" />
+  <meta name="twitter:description" content="Remove image backgrounds locally in your browser with Before/After preview, safe hand and hair edge controls, and transparent PNG download." />
+  <meta name="twitter:image" content="https://livetool.github.io/freetools-bd/og-image.jpg" />
+  <meta name="twitter:image:alt" content="LiveTool — Free private browser-side tools and AI background remover" />
+
+  <!-- Google Schema JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Background Remover & Edge Refiner",
+    "alternateName": "LiveTool AI Background Remover",
+    "description": "Free browser-based AI background remover with Before/After comparison slider, safe hand/hair edge preservation controls, and zero server uploads.",
+    "url": "https://livetool.github.io/freetools-bd/ai-background-remover.html",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "inLanguage": ["en", "bn"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Client-Side Batch Processing JSZip CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Google MediaPipe AI Neural Network for 100% Client-Side Background Removal -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+  
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg-dark: #060913;
+      --bg-card: #0d1527;
+      --bg-card-hover: #131f38;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-glow: rgba(79, 70, 229, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(6, 9, 19, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-dark);
+      height: 72px; display: flex; align-items: center;
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.3rem; font-weight: 900; color: #fff; }
+    .logo-box { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #6366f1, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 0 20px var(--accent-glow); }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+    
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-link { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color 0.2s; }
+    .nav-link:hover { color: #fff; }
+    
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; padding: 7px 16px; border-radius: 9999px; font-weight: 700;
+      font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.15); border-color: #818cf8; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* Breadcrumbs */
+    .breadcrumb { padding: 18px 0 6px; font-size: 0.82rem; color: var(--text-muted); }
+    .breadcrumb a { color: #a5b4fc; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* Tool Hero */
+    .tool-hero { padding: 24px 0 30px; text-align: center; }
+    .tool-hero-card {
+      background: radial-gradient(circle at top center, #171c3d 0%, #0c1224 70%, #060913 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 28px;
+      padding: 36px 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.4); color: #a5b4fc; font-size: 0.78rem;
+      font-weight: 800; padding: 6px 16px; border-radius: 9999px; margin-bottom: 16px;
+    }
+    .tool-hero h1 { font-size: 2.1rem; font-weight: 900; line-height: 1.25; margin-bottom: 12px; color: #fff; }
+    .tool-hero p { font-size: 0.95rem; color: #94a3b8; max-width: 720px; margin: 0 auto 20px; }
+
+    /* Tool Sandbox Container */
+    .tool-sandbox-wrap { max-width: 650px; margin: 0 auto; text-align: left; }
+    .tool-sandbox {
+      background: var(--bg-card); border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 22px; padding: 26px; box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+    }
+    .input-field, .select-field, .textarea-field {
+      width: 100%; padding: 12px 14px; background: #162038;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+      color: #fff; font-size: 0.88rem; outline: none; margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .input-field:focus, .select-field:focus, .textarea-field:focus { border-color: #6366f1; }
+    .btn-action {
+      width: 100%; padding: 13px; background: #4f46e5; color: #fff;
+      border: none; border-radius: 12px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-action:hover { background: #4338ca; }
+    .btn-group { display: flex; gap: 8px; margin-top: 4px; }
+    .result-box {
+      background: #131c31; border: 1px solid rgba(255,255,255,0.1);
+      padding: 14px; border-radius: 12px; font-size: 0.9rem; color: #38bdf8;
+      font-weight: 700; text-align: center; word-break: break-all; margin-top: 10px;
+    }
+    .preview-box {
+      max-height: 200px; display: flex; align-items: center; justify-content: center;
+      background: #111827; border-radius: 12px; overflow: hidden; margin-top: 12px;
+      border: 1px dashed rgba(255,255,255,0.15);
+    }
+    .preview-box img { max-width: 100%; max-height: 200px; object-fit: contain; }
+
+    /* Related Tools Chips */
+    .quick-bar { display: flex; justify-content: center; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+    .quick-link-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      color: #94a3b8; text-decoration: none; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 9999px; transition: all 0.2s;
+    }
+    .quick-link-btn:hover { background: rgba(99,102,241,0.2); color: #fff; border-color: #6366f1; }
+
+    /* Deep SEO Content Sections */
+    .seo-section { padding: 40px 0; border-top: 1px solid var(--border-dark); }
+    .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+    @media (max-width: 768px) { .seo-grid { grid-template-columns: 1fr; } }
+    .seo-card {
+      background: #0d1527; border: 1px solid var(--border-dark); border-radius: 20px;
+      padding: 24px;
+    }
+    .seo-card h3 { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .seo-card ul { padding-left: 20px; color: var(--text-muted); font-size: 0.88rem; line-height: 1.8; }
+    .faq-item { margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 10px; }
+    .faq-item h4 { font-size: 0.95rem; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+    .faq-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Reviews Section */
+    .reviews-section {
+      background: #090e1d; border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark); padding: 50px 0; margin-top: 40px;
+    }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 24px; }
+    .review-card {
+      background: #0d1527; border: 1px solid var(--border-dark); border-radius: 18px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .review-author { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: #6366f1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; }
+    .stars { color: #facc15; font-size: 0.85rem; }
+
+    .review-form {
+      background: #0d1527; border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 20px; padding: 24px; margin-top: 30px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #04060d; padding: 50px 0 24px; border-top: 1px solid var(--border-dark);
+      color: var(--text-muted); font-size: 0.85rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-col h4 { color: #fff; font-size: 0.95rem; font-weight: 800; margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #818cf8; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; text-align: center; font-size: 0.78rem; }
+
+    /* Preservation Controls, Progress, Inline Feedback & Before/After Slider */
+    .btn-action:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-secondary {
+      padding: 10px 14px; background: rgba(255,255,255,0.08); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; font-weight: 700;
+      font-size: 0.82rem; cursor: pointer; transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.14); border-color: #818cf8; }
+    .bg-refine-details {
+      margin-bottom: 12px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 12px;
+    }
+    .bg-refine-details summary {
+      cursor: pointer; font-size: 0.84rem; font-weight: 700; color: #c7d2fe;
+      user-select: none; list-style: none;
+    }
+    .bg-refine-details summary::-webkit-details-marker { display: none; }
+    .bg-refine-body { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .check-row {
+      display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #cbd5e1; cursor: pointer;
+    }
+    .check-row input[type="checkbox"] { accent-color: #6366f1; width: 15px; height: 15px; }
+    .range-row { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
+    .range-row-head { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+    .range-row input[type="range"] { width: 100%; accent-color: #6366f1; }
+    .inline-feedback {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.8rem;
+      line-height: 1.45; display: none; font-variant-numeric: tabular-nums;
+    }
+    .inline-feedback.info { display: block; background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.35); color: #67e8f9; }
+    .inline-feedback.warn { display: block; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.4); color: #fcd34d; }
+    .inline-feedback.error { display: block; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5; }
+    .inline-feedback.success { display: block; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; }
+    .bg-progress-wrap { margin-top: 12px; display: none; }
+    .bg-progress-wrap.active { display: block; }
+    .bg-progress-head {
+      display: flex; justify-content: space-between; font-size: 0.78rem; color: #cbd5e1;
+      margin-bottom: 6px; font-variant-numeric: tabular-nums;
+    }
+    .bg-progress-track {
+      width: 100%; height: 8px; border-radius: 9999px; background: rgba(255,255,255,0.1); overflow: hidden;
+    }
+    .bg-progress-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #06b6d4);
+      border-radius: 9999px; transition: width 0.2s ease;
+    }
+    .ba-result-section { margin-top: 14px; display: none; }
+    .ba-result-section.visible { display: block; }
+    .ba-compare-wrap {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 360px;
+      border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.16);
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, #334155 25%, transparent 25%),
+        linear-gradient(-45deg, #334155 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #334155 75%),
+        linear-gradient(-45deg, transparent 75%, #334155 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      user-select: none;
+    }
+    .ba-compare-wrap img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+    }
+    .ba-after-layer {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.65); pointer-events: none;
+    }
+    .ba-divider::after {
+      content: '‹ ›'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: #fff; color: #0f172a; font-size: 0.72rem; font-weight: 800;
+      padding: 4px 8px; border-radius: 9999px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .ba-label {
+      position: absolute; top: 10px; z-index: 3; font-size: 0.7rem; font-weight: 800;
+      padding: 4px 8px; border-radius: 6px; background: rgba(6,9,19,0.78); color: #f8fafc;
+      letter-spacing: 0.03em; pointer-events: none;
+    }
+    .ba-label-left { left: 10px; }
+    .ba-label-right { right: 10px; }
+    .ba-range-input {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+      cursor: ew-resize; z-index: 4; margin: 0;
+    }
+    .ba-actions {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-top: 10px;
+    }
+    .ba-meta { font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .sample-chip {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 9999px; margin-left: 6px;
+      background: rgba(99,102,241,0.18); color: #c7d2fe; border: 1px solid rgba(99,102,241,0.35);
+    }
+    .reviews-transparency-note {
+      max-width: 720px; margin: 12px auto 0; padding: 10px 14px; border-radius: 12px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      text-align: center; font-size: 0.8rem; color: #cbd5e1;
+    }
+    .form-local-note { margin-top: 8px; font-size: 0.76rem; color: var(--text-muted); text-align: center; }
+    .toast-banner {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #1e293b; color: #f8fafc; border: 1px solid rgba(129,140,248,0.5);
+      padding: 10px 18px; border-radius: 12px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; z-index: 999; max-width: 90vw; text-align: center;
+    }
+    .toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    :focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="wrap nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="logo-box" aria-hidden="true">✦</div>
+        <div>
+          <div>Live<span style="color:#6366f1">Tool</span></div>
+          <div class="brand-sub" id="brandSub">Free Private Browser-Side AI & Utility Toolkit</div>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#toolkit" class="nav-link" id="navTools">All Tools</a>
+        <a href="contact.html" class="nav-link" id="navContact">Contact</a>
+        <a href="privacy.html" class="nav-link" id="navPrivacy">Privacy</a>
+        <a href="terms.html" class="nav-link" id="navTerms">Terms</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" type="button" onclick="toggleLang()">
+          <span id="langText">বাংলা</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="wrap breadcrumb">
+    <a href="index.html" id="crumbHome">Home</a> &nbsp;›&nbsp; <a href="index.html#toolkit" id="crumbTools">Tools</a> &nbsp;›&nbsp; <span id="crumbName">AI Background Remover</span>
+  </div>
+
+  <!-- Tool Hero Section -->
+  <section class="tool-hero wrap">
+    <div class="tool-hero-card">
+      <div class="pill" id="heroPill">100% Free & Local • Zero Server Uploads</div>
+      <h1 id="pageTitle">AI Background Remover & Edge Refiner</h1>
+      <p id="pageDesc">Remove backgrounds in your browser with Before/After preview, safe hand and hair edge preservation, and transparent PNG download.</p>
+      
+      <!-- Functional Sandbox Tool -->
+      <div class="tool-sandbox-wrap">
+        <div class="tool-sandbox">
+          <input type="file" id="bgFile" accept="image/*" class="input-field" aria-label="Choose an image file">
+          <select id="bgMode" class="select-field" aria-label="Output background mode">
+            <option value="transparent" id="optTransparent">Transparent Background (PNG)</option>
+            <option value="white" id="optWhite">Solid White Background</option>
+            <option value="black" id="optBlack">Solid Black Background</option>
+            <option value="gray" id="optGray">Soft Gray Studio Background</option>
+          </select>
+
+          <details class="bg-refine-details">
+            <summary id="refineSummary">Safe Edge, Hair & Hand Preservation Controls</summary>
+            <div class="bg-refine-body">
+              <label class="check-row"><input type="checkbox" id="optGuardHands" checked> <span id="lblGuardHands">Protect hands, arms & skin tones</span></label>
+              <label class="check-row"><input type="checkbox" id="optKeepHair" checked> <span id="lblKeepHair">Preserve fine hair & thin edges</span></label>
+              <label class="check-row"><input type="checkbox" id="optCleanArtifacts" checked> <span id="lblCleanArtifacts">Clean isolated corner artifacts</span></label>
+              <label class="check-row"><input type="checkbox" id="optSafeResizeLarge" checked> <span id="lblSafeResize">Auto-optimize very large images (&gt;2200px)</span></label>
+              <div class="range-row">
+                <div class="range-row-head">
+                  <span id="lblFeather">Edge softness (feather)</span>
+                  <span id="featherVal">1 px</span>
+                </div>
+                <input type="range" id="optFeather" min="0" max="8" step="1" value="1" aria-label="Edge softness in pixels">
+              </div>
+              <div class="btn-group">
+                <button type="button" class="btn-secondary" id="btnApplyRefine" onclick="applyBgRefinement()">Apply refinement</button>
+                <button type="button" class="btn-secondary" id="btnResetRefine" onclick="resetBgRefinement()">Reset</button>
+              </div>
+            </div>
+          </details>
+
+          <button type="button" class="btn-action" id="btnRunBg" onclick="runBgRemover()">Remove Background</button>
+
+          <div id="bgFileNotice" class="inline-feedback" role="status" aria-live="polite"></div>
+
+          <div id="bgProgressWrap" class="bg-progress-wrap" aria-live="polite">
+            <div class="bg-progress-head">
+              <span id="bgProgressLabel">Preparing image…</span>
+              <span id="bgProgressPct">0%</span>
+            </div>
+            <div class="bg-progress-track">
+              <div id="bgProgressFill" class="bg-progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="bgErrorBox" class="inline-feedback" role="alert" aria-live="assertive"></div>
+
+          <div id="bgResultSection" class="ba-result-section">
+            <div class="ba-compare-wrap" id="baCompareWrap">
+              <img id="baBeforeImg" alt="Original image before background removal">
+              <div class="ba-after-layer" id="baAfterLayer">
+                <img id="baAfterImg" alt="Cutout image after background removal">
+              </div>
+              <div class="ba-divider" id="baDivider"></div>
+              <span class="ba-label ba-label-left" id="lblBefore">Before</span>
+              <span class="ba-label ba-label-right" id="lblAfter">After</span>
+              <input type="range" min="0" max="100" value="50" id="bgBaRange" class="ba-range-input" aria-label="Compare before and after background removal">
+            </div>
+            <div class="ba-actions">
+              <div id="bgOutputMeta" class="ba-meta"></div>
+              <button type="button" class="btn-secondary" id="btnDownloadBg" onclick="downloadBgCutout()">Download Cutout PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Quick Tools -->
+      <div class="quick-bar">
+        <a href="ai-image-enhancer.html" class="quick-link-btn" id="qEnhancer">AI Image Enhancer</a>
+        <a href="image-resizer.html" class="quick-link-btn" id="qResizer">Image Resizer</a>
+        <a href="image-compressor.html" class="quick-link-btn" id="qCompressor">Image Compressor</a>
+        <a href="image-format-converter.html" class="quick-link-btn" id="qConverter">Format Converter</a>
+        <a href="image-cropper.html" class="quick-link-btn" id="qCropper">Image Cropper</a>
+        <a href="age-calculator.html" class="quick-link-btn" id="qAge">Age Calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep SEO & Educational Content Section -->
+  <section class="wrap seo-section">
+    <div class="seo-grid">
+      
+      <!-- How to use -->
+      <div class="seo-card">
+        <h2 id="secHow" style="font-size:1.15rem; font-weight:800; color:#fff; margin-bottom:12px;">How to Use (Step-by-Step)</h2>
+        <ul id="listHow">
+          <li>Choose any image (JPG, PNG, or WebP) directly from your device.</li>
+          <li>Pick your desired background output (Transparent PNG, White, Black, or Gray).</li>
+          <li>Optional: expand Safe Edge, Hair & Hand Preservation Controls before or after processing.</li>
+          <li>Drag the Before/After slider to inspect edges, then click Download Cutout PNG.</li>
+        </ul>
+      </div>
+
+      <!-- Features -->
+      <div class="seo-card">
+        <h2 id="secFeat" style="font-size:1.15rem; font-weight:800; color:#fff; margin-bottom:12px;">Key Features & Privacy</h2>
+        <ul id="listFeat">
+          <li>100% browser-side processing — your images never leave your device.</li>
+          <li>Interactive Before/After comparison slider over a transparency checkerboard.</li>
+          <li>Safe hand, arm, fine-hair, and corner artifact controls with instant re-refinement.</li>
+          <li>Large-image warning, optional auto-optimization (&gt;2200px), and live progress tracking.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="seo-card" style="margin-top: 24px;">
+      <h2 id="secFaq" style="font-size:1.15rem; font-weight:800; color:#fff; margin-bottom:12px;">Frequently Asked Questions (FAQ)</h2>
+      <div id="boxFaq">
+        <div class="faq-item">
+          <h3>Is this AI Background Remover free?</h3>
+          <p>Yes. LiveTool runs in your browser for free with no sign-up required.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are my photos uploaded to a server?</h3>
+          <p>No. Processing stays inside your browser memory; no images are uploaded or stored on LiveTool servers.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What if a large photo runs slowly or edges look clipped?</h3>
+          <p>Enable Auto-optimize very large images (&gt;2200px) and toggle hand/hair preservation controls, then click Apply refinement without re-running the model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Community Reviews Section -->
+  <section class="reviews-section">
+    <div class="wrap">
+      <h2 style="font-size:1.6rem; font-weight:800; text-align:center;" id="revTitle">Sample Community Reviews</h2>
+      <p style="text-align:center; color:var(--text-muted); font-size:0.85rem;" id="revSub">Illustrative examples alongside feedback saved only in your browser</p>
+      <div class="reviews-transparency-note" id="revTransparency">
+        Sample cards below illustrate example feedback and are not externally verified ratings. Notes you submit are saved only in this browser's localStorage and are never uploaded.
+      </div>
+
+      <div class="review-grid" id="reviewGrid">
+        <div class="review-card">
+          <div class="review-author">
+            <div class="avatar">R</div>
+            <div>
+              <div style="font-weight:700;">Rakib Hasan <span class="sample-chip">Sample</span></div>
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            </div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted);">"The Before/After slider makes it easy to inspect portrait edges before downloading the PNG."</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-author">
+            <div class="avatar" style="background:#06b6d4;">T</div>
+            <div>
+              <div style="font-weight:700;">Tanvir Ahmed <span class="sample-chip">Sample</span></div>
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            </div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted);">"Local browser processing gives peace of mind when working with personal or client photos."</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-author">
+            <div class="avatar" style="background:#ec4899;">M</div>
+            <div>
+              <div style="font-weight:700;">Maria Sultana <span class="sample-chip">Sample</span></div>
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            </div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted);">"Auto-optimizing large photos keeps mobile processing responsive and avoids browser freezes."</p>
+        </div>
+      </div>
+
+      <!-- Add Local Feedback Form -->
+      <div class="review-form">
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:12px;" id="addRevTitle">Add a Local Feedback Note</h3>
+        <input type="text" id="revName" placeholder="Your Name" class="input-field" maxlength="60">
+        <textarea id="revMsg" placeholder="Share your experience or suggestion..." class="textarea-field" maxlength="400"></textarea>
+        <button type="button" class="btn-action" onclick="addReview()" id="subRevBtn">Save Note Locally</button>
+        <p class="form-local-note" id="revLocalNote">Stored locally in this browser only — never sent to any server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand">Live<span style="color:#6366f1">Tool</span></div>
+          <p style="font-size:0.82rem; margin-top:8px; line-height:1.6; color:var(--text-muted);" id="fDesc">Free, private browser-side utilities. All image processing stays in your browser with zero server storage.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="fPagesTitle">Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#toolkit" id="fAllTools">All Tools</a></li>
+            <li><a href="contact.html" id="fContact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="fLegalTitle">Legal & Support</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html" id="fPrivacy">Privacy Policy</a></li>
+            <li><a href="terms.html" id="fTerms">Terms & Conditions</a></li>
+            <li><a href="mailto:livetooloffice@gmail.com">livetooloffice@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 LiveTool. All rights reserved. | 100% Client-Side Browser Processing</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    const TOOL_DATA = {
+      en: {
+        langBtn: "বাংলা",
+        brandSub: "Free Private Browser-Side AI & Utility Toolkit",
+        navTools: "All Tools",
+        navContact: "Contact",
+        navPrivacy: "Privacy",
+        navTerms: "Terms",
+        crumbHome: "Home",
+        crumbTools: "Tools",
+        crumbName: "AI Background Remover",
+        heroPill: "100% Free & Local • Zero Server Uploads",
+        pageTitle: "AI Background Remover & Edge Refiner",
+        pageDesc: "Remove backgrounds in your browser with Before/After preview, safe hand and hair edge preservation, and transparent PNG download.",
+        optTransparent: "Transparent Background (PNG)",
+        optWhite: "Solid White Background",
+        optBlack: "Solid Black Background",
+        optGray: "Soft Gray Studio Background",
+        refineSummary: "Safe Edge, Hair & Hand Preservation Controls",
+        lblGuardHands: "Protect hands, arms & skin tones",
+        lblKeepHair: "Preserve fine hair & thin edges",
+        lblCleanArtifacts: "Clean isolated corner artifacts",
+        lblSafeResize: "Auto-optimize very large images (>2200px)",
+        lblFeather: "Edge softness (feather)",
+        btnApplyRefine: "Apply refinement",
+        btnResetRefine: "Reset",
+        btnRunBg: "Remove Background",
+        lblBefore: "Before",
+        lblAfter: "After",
+        btnDownloadBg: "Download Cutout PNG",
+        qEnhancer: "AI Image Enhancer",
+        qResizer: "Image Resizer",
+        qCompressor: "Image Compressor",
+        qConverter: "Format Converter",
+        qCropper: "Image Cropper",
+        qAge: "Age Calculator",
+        secHow: "How to Use (Step-by-Step)",
+        listHow: [
+          "Choose any image (JPG, PNG, or WebP) directly from your device.",
+          "Pick your desired background output (Transparent PNG, White, Black, or Gray).",
+          "Optional: expand Safe Edge, Hair & Hand Preservation Controls before or after processing.",
+          "Drag the Before/After slider to inspect edges, then click Download Cutout PNG."
+        ],
+        secFeat: "Key Features & Privacy",
+        listFeat: [
+          "100% browser-side processing — your images never leave your device.",
+          "Interactive Before/After comparison slider over a transparency checkerboard.",
+          "Safe hand, arm, fine-hair, and corner artifact controls with instant re-refinement.",
+          "Large-image warning, optional auto-optimization (>2200px), and live progress tracking."
+        ],
+        secFaq: "Frequently Asked Questions (FAQ)",
+        faq: [
+          { q: "Is this AI Background Remover free?", a: "Yes. LiveTool runs in your browser for free with no sign-up required." },
+          { q: "Are my photos uploaded to a server?", a: "No. Processing stays inside your browser memory; no images are uploaded or stored on LiveTool servers." },
+          { q: "What if a large photo runs slowly or edges look clipped?", a: "Enable Auto-optimize very large images (>2200px) and toggle hand/hair preservation controls, then click Apply refinement without re-running the model." }
+        ],
+        revTitle: "Sample Community Reviews",
+        revSub: "Illustrative examples alongside feedback saved only in your browser",
+        revTransparency: "Sample cards below illustrate example feedback and are not externally verified ratings. Notes you submit are saved only in this browser's localStorage and are never uploaded.",
+        addRevTitle: "Add a Local Feedback Note",
+        revName_ph: "Your Name",
+        revMsg_ph: "Share your experience or suggestion...",
+        subRevBtn: "Save Note Locally",
+        revLocalNote: "Stored locally in this browser only — never sent to any server.",
+        fDesc: "Free, private browser-side utilities. All image processing stays in your browser with zero server storage.",
+        fPagesTitle: "Pages",
+        fAllTools: "All Tools",
+        fContact: "Contact",
+        fLegalTitle: "Legal & Support",
+        fPrivacy: "Privacy Policy",
+        fTerms: "Terms & Conditions"
+      },
+      bn: {
+        langBtn: "EN",
+        brandSub: "সম্পূর্ণ ব্রাউজারে নিরাপদ ফ্রি এআই ও ইউটিলিটি টুলকিট",
+        navTools: "সকল টুলস",
+        navContact: "যোগাযোগ",
+        navPrivacy: "প্রাইভেসি",
+        navTerms: "শর্তাবলী",
+        crumbHome: "হোম",
+        crumbTools: "টুলস",
+        crumbName: "এআই ব্যাকগ্রাউন্ড রিমুভার",
+        heroPill: "১০০% ফ্রি ও লোকাল • ০% সার্ভার আপলোড",
+        pageTitle: "এআই ব্যাকগ্রাউন্ড রিমুভার ও এজ রিফাইনার",
+        pageDesc: "Before/After স্লাইডার, হাত ও চুলের প্রান্ত সুরক্ষা কন্ট্রোল এবং ট্রান্সপারেন্ট PNG ডাউনলোডসহ ব্রাউজারেই ব্যাকগ্রাউন্ড রিমুভ করুন।",
+        optTransparent: "স্বচ্ছ ব্যাকগ্রাউন্ড (Transparent PNG)",
+        optWhite: "সাদা ব্যাকগ্রাউন্ড (Solid White)",
+        optBlack: "কালো ব্যাকগ্রাউন্ড (Solid Black)",
+        optGray: "হালকা ধূসর স্টুডিও ব্যাকগ্রাউন্ড",
+        refineSummary: "হাত, চুল ও প্রান্ত সুরক্ষা কন্ট্রোল",
+        lblGuardHands: "হাত, বাহু ও ত্বকের রং সুরক্ষিত রাখুন",
+        lblKeepHair: "সূক্ষ্ম চুল ও পাতলা প্রান্ত সংরক্ষণ করুন",
+        lblCleanArtifacts: "কোণার বিচ্ছিন্ন দাগ পরিষ্কার করুন",
+        lblSafeResize: "খুব বড় ছবি অটো-অপটিমাইজ করুন (>2200px)",
+        lblFeather: "প্রান্তের কোমলতা (Feather)",
+        btnApplyRefine: "রিফাইনমেন্ট প্রয়োগ করুন",
+        btnResetRefine: "রিসেট",
+        btnRunBg: "ব্যাকগ্রাউন্ড রিমুভ করুন",
+        lblBefore: "আগে",
+        lblAfter: "পরে",
+        btnDownloadBg: "কাটআউট PNG ডাউনলোড করুন",
+        qEnhancer: "এআই ইমেজ এনহ্যান্সার",
+        qResizer: "ইমেজ রিসাইজার",
+        qCompressor: "ইমেজ কম্প্রেসর",
+        qConverter: "ফরম্যাট কনভার্টার",
+        qCropper: "ইমেজ ক্রপার",
+        qAge: "বয়স ক্যালকুলেটর",
+        secHow: "কীভাবে ব্যবহার করবেন",
+        listHow: [
+          "আপনার ডিভাইস থেকে যেকোনো JPG, PNG বা WebP ছবি নির্বাচন করুন।",
+          "পছন্দের ব্যাকগ্রাউন্ড ধরন বেছে নিন (স্বচ্ছ PNG, সাদা, কালো বা ধূসর)।",
+          "প্রয়োজনে হাত, চুল ও প্রান্ত সুরক্ষা কন্ট্রোল খুলে সেটিংস ঠিক করুন।",
+          "Before/After স্লাইডার টেনে প্রান্ত পরীক্ষা করে কাটআউট PNG ডাউনলোড করুন।"
+        ],
+        secFeat: "প্রধান সুবিধা ও প্রাইভেসি",
+        listFeat: [
+          "১০০% ব্রাউজার প্রসেসিং — আপনার ছবি কখনো ডিভাইসের বাইরে যায় না।",
+          "চেকারবোর্ড ব্যাকগ্রাউন্ডে Before/After তুলনামূলক স্লাইডার।",
+          "হাত, চুল ও কোণার দাগ পরিষ্কারের জন্য তাৎক্ষণিক রিফাইনমেন্ট কন্ট্রোল।",
+          "বড় ছবির সতর্কতা, অটো-অপটিমাইজেশন (>2200px) ও লাইভ প্রগ্রেস বার।"
+        ],
+        secFaq: "সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ)",
+        faq: [
+          { q: "এই ব্যাকগ্রাউন্ড রিমুভার কি ফ্রি?", a: "হ্যাঁ, কোনো সাইন-আপ ছাড়াই ব্রাউজারে বিনামূল্যে ব্যবহার করা যায়।" },
+          { q: "আমার ছবি কি সার্ভারে আপলোড হয়?", a: "না, পুরো প্রসেসিং আপনার ব্রাউজার মেমোরিতেই সম্পন্ন হয়।" },
+          { q: "বড় ছবিতে ধীর গতি হলে বা প্রান্ত কেটে গেলে কী করবেন?", a: "Auto-optimize (>2200px) চালু রাখুন এবং হাত/চুল সুরক্ষা অপশন অন করে Apply refinement চাপুন।" }
+        ],
+        revTitle: "স্যাম্পল কমিউনিটি রিভিউ",
+        revSub: "উদাহরণস্বরূপ মতামত ও আপনার ব্রাউজারে সংরক্ষিত লোকাল নোট",
+        revTransparency: "উপরের স্যাম্পল কার্ডগুলো উদাহরণ হিসেবে দেখানো হয়েছে এবং এগুলো বাহ্যিকভাবে যাচাইকৃত রেটিং নয়। আপনার লেখা নোট শুধু এই ব্রাউজারের localStorage-এ সেভ থাকবে।",
+        addRevTitle: "লোকাল ফিডব্যাক নোট যোগ করুন",
+        revName_ph: "আপনার নাম",
+        revMsg_ph: "আপনার অভিজ্ঞতা বা পরামর্শ লিখুন...",
+        subRevBtn: "লোকালি নোট সংরক্ষণ করুন",
+        revLocalNote: "শুধুমাত্র এই ব্রাউজারে সংরক্ষিত থাকে — কোনো সার্ভারে পাঠানো হয় না।",
+        fDesc: "ফ্রি ও প্রাইভেট ব্রাউজার-সাইড ইউটিলিটি টুলকিট। কোনো ছবি বা ডেটা সার্ভারে সংরক্ষণ হয় না।",
+        fPagesTitle: "পেইজসমূহ",
+        fAllTools: "সকল টুলস",
+        fContact: "যোগাযোগ",
+        fLegalTitle: "আইনি ও সাপোর্ট",
+        fPrivacy: "প্রাইভেসি পলিসি",
+        fTerms: "ব্যবহারের শর্তাবলী"
+      }
+    };
+
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    let currentLang = (urlLang === 'bn' || urlLang === 'en')
+      ? urlLang
+      : (localStorage.getItem('livetool_app_lang') === 'bn' ? 'bn' : 'en');
+    const LOCAL_REVIEWS_KEY = 'livetool_bg_local_reviews';
+    let toastTimer = null;
+
+    function showToast(message) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'bn' ? 'bn' : 'en';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('livetool_app_lang', currentLang); } catch (_) {}
+      const dict = TOOL_DATA[currentLang];
+
+      const textMap = [
+        ['langText', dict.langBtn],
+        ['brandSub', dict.brandSub],
+        ['navTools', dict.navTools],
+        ['navContact', dict.navContact],
+        ['navPrivacy', dict.navPrivacy],
+        ['navTerms', dict.navTerms],
+        ['crumbHome', dict.crumbHome],
+        ['crumbTools', dict.crumbTools],
+        ['crumbName', dict.crumbName],
+        ['heroPill', dict.heroPill],
+        ['pageTitle', dict.pageTitle],
+        ['pageDesc', dict.pageDesc],
+        ['optTransparent', dict.optTransparent],
+        ['optWhite', dict.optWhite],
+        ['optBlack', dict.optBlack],
+        ['optGray', dict.optGray],
+        ['refineSummary', dict.refineSummary],
+        ['lblGuardHands', dict.lblGuardHands],
+        ['lblKeepHair', dict.lblKeepHair],
+        ['lblCleanArtifacts', dict.lblCleanArtifacts],
+        ['lblSafeResize', dict.lblSafeResize],
+        ['lblFeather', dict.lblFeather],
+        ['btnApplyRefine', dict.btnApplyRefine],
+        ['btnResetRefine', dict.btnResetRefine],
+        ['btnRunBg', dict.btnRunBg],
+        ['lblBefore', dict.lblBefore],
+        ['lblAfter', dict.lblAfter],
+        ['btnDownloadBg', dict.btnDownloadBg],
+        ['qEnhancer', dict.qEnhancer],
+        ['qResizer', dict.qResizer],
+        ['qCompressor', dict.qCompressor],
+        ['qConverter', dict.qConverter],
+        ['qCropper', dict.qCropper],
+        ['qAge', dict.qAge],
+        ['secHow', dict.secHow],
+        ['secFeat', dict.secFeat],
+        ['secFaq', dict.secFaq],
+        ['revTitle', dict.revTitle],
+        ['revSub', dict.revSub],
+        ['revTransparency', dict.revTransparency],
+        ['addRevTitle', dict.addRevTitle],
+        ['subRevBtn', dict.subRevBtn],
+        ['revLocalNote', dict.revLocalNote],
+        ['fDesc', dict.fDesc],
+        ['fPagesTitle', dict.fPagesTitle],
+        ['fAllTools', dict.fAllTools],
+        ['fContact', dict.fContact],
+        ['fLegalTitle', dict.fLegalTitle],
+        ['fPrivacy', dict.fPrivacy],
+        ['fTerms', dict.fTerms]
+      ];
+      textMap.forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+
+      const listHow = document.getElementById('listHow');
+      if (listHow) {
+        listHow.replaceChildren();
+        dict.listHow.forEach(s => {
+          const li = document.createElement('li');
+          li.textContent = s;
+          listHow.appendChild(li);
+        });
+      }
+
+      const listFeat = document.getElementById('listFeat');
+      if (listFeat) {
+        listFeat.replaceChildren();
+        dict.listFeat.forEach(f => {
+          const li = document.createElement('li');
+          li.textContent = f;
+          listFeat.appendChild(li);
+        });
+      }
+
+      const boxFaq = document.getElementById('boxFaq');
+      if (boxFaq) {
+        boxFaq.replaceChildren();
+        dict.faq.forEach(item => {
+          const wrap = document.createElement('div');
+          wrap.className = 'faq-item';
+          const h3 = document.createElement('h3');
+          h3.textContent = item.q;
+          const p = document.createElement('p');
+          p.textContent = item.a;
+          wrap.appendChild(h3);
+          wrap.appendChild(p);
+          boxFaq.appendChild(wrap);
+        });
+      }
+
+      document.getElementById('revName').placeholder = dict.revName_ph;
+      document.getElementById('revMsg').placeholder = dict.revMsg_ph;
+    }
+
+    function toggleLang() {
+      applyLanguage(currentLang === 'bn' ? 'en' : 'bn');
+    }
+
+    function createLocalReviewCard(name, msg) {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+
+      const author = document.createElement('div');
+      author.className = 'review-author';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.style.background = '#10b981';
+      avatar.textContent = (name.trim()[0] || 'U').toUpperCase();
+
+      const info = document.createElement('div');
+      const nameRow = document.createElement('div');
+      nameRow.style.fontWeight = '700';
+      nameRow.textContent = name + ' ';
+
+      const chip = document.createElement('span');
+      chip.className = 'sample-chip';
+      chip.textContent = currentLang === 'bn' ? 'লোকাল নোট' : 'Local note';
+      nameRow.appendChild(chip);
+
+      const stars = document.createElement('div');
+      stars.className = 'stars';
+      stars.textContent = '★★★★★';
+
+      info.appendChild(nameRow);
+      info.appendChild(stars);
+      author.appendChild(avatar);
+      author.appendChild(info);
+
+      const body = document.createElement('p');
+      body.style.fontSize = '0.82rem';
+      body.style.color = 'var(--text-muted)';
+      body.textContent = msg;
+
+      card.appendChild(author);
+      card.appendChild(body);
+      return card;
+    }
+
+    function loadLocalReviews() {
+      try {
+        const raw = localStorage.getItem(LOCAL_REVIEWS_KEY);
+        if (!raw) return;
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items)) return;
+        const grid = document.getElementById('reviewGrid');
+        items.slice(0, 10).reverse().forEach(item => {
+          if (item && typeof item.name === 'string' && typeof item.msg === 'string') {
+            grid.prepend(createLocalReviewCard(item.name, item.msg));
+          }
+        });
+      } catch (_) {}
+    }
+
+    function addReview() {
+      const n = document.getElementById('revName').value.trim();
+      const m = document.getElementById('revMsg').value.trim();
+      if (!n || !m) {
+        showToast(currentLang === 'bn' ? 'দয়া করে আপনার নাম ও নোট লিখুন।' : 'Please enter both your name and feedback note.');
+        return;
+      }
+      const grid = document.getElementById('reviewGrid');
+      grid.prepend(createLocalReviewCard(n, m));
+      try {
+        const existing = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY) || '[]');
+        const next = [{ name: n, msg: m, ts: Date.now() }, ...(Array.isArray(existing) ? existing : [])].slice(0, 10);
+        localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(next));
+      } catch (_) {}
+      document.getElementById('revName').value = '';
+      document.getElementById('revMsg').value = '';
+      showToast(currentLang === 'bn' ? 'নোটটি শুধু আপনার ব্রাউজারে সংরক্ষিত হয়েছে।' : 'Note saved locally in this browser only.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(currentLang);
+      loadLocalReviews();
+      bindBgControls();
+    });
+
+    // Sandbox Tool JS Logic (State-of-the-Art Deep Neural RMBG + MediaPipe Guided Filter Alpha Matting)
+    let advancedBgRemover = null;
+    let aiSegmenter = null;
+
+    async function getAdvancedBgRemover() {
+      if (advancedBgRemover) return advancedBgRemover;
+      try {
+        const mod = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.8/+esm');
+        if (mod && (mod.removeBackground || mod.default)) {
+          advancedBgRemover = mod.removeBackground || mod.default;
+          return advancedBgRemover;
+        }
+      } catch (err) {
+        console.warn('Advanced RMBG Engine loading notice:', err);
+      }
+      return null;
+    }
+
+    async function getSelfieSegmenter() {
+      if (aiSegmenter) return aiSegmenter;
+      if (window.SelfieSegmentation) {
+        try {
+          aiSegmenter = new window.SelfieSegmentation({
+            locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+          });
+          aiSegmenter.setOptions({
+            modelSelection: 0 // 0: General model (Trained on full body, hands, arms, accessories, and gestures)
+          });
+          await aiSegmenter.initialize();
+          return aiSegmenter;
+        } catch (e) {
+          console.warn('MediaPipe initialization notice:', e);
+        }
+      }
+      return null;
+    }
+
+    let bgCachedSrcCanvas = null;
+    let bgCachedRawCutoutCanvas = null;
+    let bgLastOutputUrl = null;
+    let bgLastBeforeUrl = null;
+    let bgLastEngineLabel = '';
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      return (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2) + ' ' + units[i];
+    }
+
+    function setBgFeedback(id, type, message) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'inline-feedback' + (type ? ' ' + type : '');
+      el.textContent = message || '';
+    }
+
+    function setBgProgress(active, pct, label) {
+      const wrap = document.getElementById('bgProgressWrap');
+      const fill = document.getElementById('bgProgressFill');
+      const pctEl = document.getElementById('bgProgressPct');
+      const lblEl = document.getElementById('bgProgressLabel');
+      if (!wrap) return;
+      if (active) {
+        wrap.classList.add('active');
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        fill.style.width = clamped + '%';
+        pctEl.textContent = clamped + '%';
+        if (label) lblEl.textContent = label;
+      } else {
+        wrap.classList.remove('active');
+      }
+    }
+
+    function getBgRefineOptions() {
+      return {
+        guardHands: document.getElementById('optGuardHands').checked,
+        keepHair: document.getElementById('optKeepHair').checked,
+        cleanArtifacts: document.getElementById('optCleanArtifacts').checked,
+        safeResizeLarge: document.getElementById('optSafeResizeLarge').checked,
+        feather: parseInt(document.getElementById('optFeather').value, 10) || 0
+      };
+    }
+
+    function updateBgComparisonSlider(val) {
+      const clamped = Math.max(0, Math.min(100, Number(val)));
+      const afterLayer = document.getElementById('baAfterLayer');
+      const divider = document.getElementById('baDivider');
+      if (afterLayer) afterLayer.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      if (divider) divider.style.left = clamped + '%';
+    }
+
+    function bindBgControls() {
+      const fileInput = document.getElementById('bgFile');
+      const featherInput = document.getElementById('optFeather');
+      const featherVal = document.getElementById('featherVal');
+      const baRange = document.getElementById('bgBaRange');
+      const modeSelect = document.getElementById('bgMode');
+
+      if (featherInput && featherVal) {
+        featherInput.addEventListener('input', () => {
+          featherVal.textContent = featherInput.value + ' px';
+        });
+      }
+      if (baRange) {
+        baRange.addEventListener('input', () => updateBgComparisonSlider(baRange.value));
+        updateBgComparisonSlider(50);
+      }
+      if (modeSelect) {
+        modeSelect.addEventListener('change', () => {
+          if (bgCachedSrcCanvas && bgCachedRawCutoutCanvas) {
+            renderFinalBgOutput(bgCachedSrcCanvas, bgCachedRawCutoutCanvas, false);
+          }
+        });
+      }
+      if (fileInput) {
+        fileInput.addEventListener('change', () => {
+          setBgFeedback('bgErrorBox', '', '');
+          const file = fileInput.files[0];
+          if (!file) {
+            setBgFeedback('bgFileNotice', '', '');
+            return;
+          }
+          if (!file.type || !file.type.startsWith('image/')) {
+            setBgFeedback('bgFileNotice', 'error', currentLang === 'bn' ? 'দয়া করে একটি বৈধ ইমেজ ফাইল (JPG, PNG, WebP) নির্বাচন করুন।' : 'Please choose a valid image file (JPG, PNG, or WebP).');
+            return;
+          }
+          if (file.size > 20 * 1024 * 1024) {
+            setBgFeedback('bgFileNotice', 'error', currentLang === 'bn'
+              ? `ফাইলটি অনেক বড় (${formatBytes(file.size)})। ২০ MB-এর নিচের ছবি ব্যবহার করুন।`
+              : `This file is too large (${formatBytes(file.size)}). Please use an image under 20 MB for safe browser processing.`);
+          } else if (file.size > 5 * 1024 * 1024) {
+            setBgFeedback('bgFileNotice', 'warn', currentLang === 'bn'
+              ? `বড় ছবি শনাক্ত হয়েছে (${formatBytes(file.size)})। দ্রুত প্রসেসিংয়ের জন্য Auto-optimize (>2200px) চালু রাখুন।`
+              : `Large image detected (${formatBytes(file.size)}). Keep auto-optimize (>2200px) enabled to avoid browser slowdowns.`);
+          } else {
+            setBgFeedback('bgFileNotice', 'info', currentLang === 'bn'
+              ? `নির্বাচিত ফাইল: ${file.name} (${formatBytes(file.size)})`
+              : `Selected: ${file.name} (${formatBytes(file.size)})`);
+          }
+        });
+      }
+    }
+
+    function isSkinToneRgb(r, g, b) {
+      const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+      const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+      return (cb >= 70 && cb <= 138 && cr >= 128 && cr <= 185 && r > 50 && r >= g);
+    }
+
+    function applyFeatherAndProtection(srcCanvas, rawCutoutCanvas, opts) {
+      const width = rawCutoutCanvas.width;
+      const height = rawCutoutCanvas.height;
+      const total = width * height;
+
+      const outCvs = document.createElement('canvas');
+      outCvs.width = width;
+      outCvs.height = height;
+      const outCtx = outCvs.getContext('2d');
+
+      const sCtx = srcCanvas.getContext('2d');
+      const rCtx = rawCutoutCanvas.getContext('2d');
+      const srcData = sCtx.getImageData(0, 0, width, height).data;
+      const rawData = rCtx.getImageData(0, 0, width, height).data;
+      const alpha = new Float32Array(total);
+
+      for (let i = 0; i < total; i++) {
+        const p = i * 4;
+        let a = rawData[p + 3] / 255.0;
+        if (opts.guardHands && a > 0.08 && a < 0.92 && isSkinToneRgb(srcData[p], srcData[p + 1], srcData[p + 2])) {
+          a = Math.min(1, a + 0.22);
+        }
+        if (opts.keepHair && a > 0.06 && a < 0.55) {
+          a = Math.min(1, a * 1.18);
+        }
+        alpha[i] = a;
+      }
+
+      if (opts.cleanArtifacts) {
+        const visited = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        const minKeep = Math.max(36, Math.floor(total * 0.0005));
+        for (let i = 0; i < total; i++) {
+          if (alpha[i] > 0.16 && visited[i] === 0) {
+            let head = 0, tail = 0;
+            queue[tail++] = i;
+            visited[i] = 1;
+            const pixels = [i];
+            let hasSkin = false;
+            while (head < tail) {
+              const curr = queue[head++];
+              const p = curr * 4;
+              if (opts.guardHands && !hasSkin && isSkinToneRgb(srcData[p], srcData[p + 1], srcData[p + 2])) {
+                hasSkin = true;
+              }
+              const cx = curr % width;
+              const cy = Math.floor(curr / width);
+              if (cy > 0) {
+                const n = (cy - 1) * width + cx;
+                if (!visited[n] && alpha[n] > 0.16) { visited[n] = 1; queue[tail++] = n; pixels.push(n); }
+              }
+              if (cy < height - 1) {
+                const n = (cy + 1) * width + cx;
+                if (!visited[n] && alpha[n] > 0.16) { visited[n] = 1; queue[tail++] = n; pixels.push(n); }
+              }
+              if (cx > 0) {
+                const n = cy * width + (cx - 1);
+                if (!visited[n] && alpha[n] > 0.16) { visited[n] = 1; queue[tail++] = n; pixels.push(n); }
+              }
+              if (cx < width - 1) {
+                const n = cy * width + (cx + 1);
+                if (!visited[n] && alpha[n] > 0.16) { visited[n] = 1; queue[tail++] = n; pixels.push(n); }
+              }
+            }
+            if (pixels.length < minKeep && !(opts.guardHands && hasSkin)) {
+              for (let k = 0; k < pixels.length; k++) alpha[pixels[k]] = 0;
+            }
+          }
+        }
+      }
+
+      if (opts.feather > 0) {
+        const radius = opts.feather;
+        const temp = new Float32Array(total);
+        const blurred = new Float32Array(total);
+        const win = 2 * radius + 1;
+        for (let y = 0; y < height; y++) {
+          const yOff = y * width;
+          let sum = 0;
+          for (let k = -radius; k <= radius; k++) sum += alpha[yOff + Math.max(0, Math.min(width - 1, k))];
+          temp[yOff] = sum / win;
+          for (let x = 1; x < width; x++) {
+            sum += alpha[yOff + Math.min(width - 1, x + radius)] - alpha[yOff + Math.max(0, x - radius - 1)];
+            temp[yOff + x] = sum / win;
+          }
+        }
+        for (let x = 0; x < width; x++) {
+          let sum = 0;
+          for (let k = -radius; k <= radius; k++) sum += temp[Math.max(0, Math.min(height - 1, k)) * width + x];
+          blurred[x] = sum / win;
+          for (let y = 1; y < height; y++) {
+            sum += temp[Math.min(height - 1, y + radius) * width + x] - temp[Math.max(0, y - radius - 1) * width + x];
+            blurred[y * width + x] = sum / win;
+          }
+        }
+        for (let i = 0; i < total; i++) {
+          if (alpha[i] > 0.02 && alpha[i] < 0.98) {
+            alpha[i] = blurred[i];
+          }
+        }
+      }
+
+      const finalData = new Uint8ClampedArray(total * 4);
+      for (let i = 0; i < total; i++) {
+        const p = i * 4;
+        const a = Math.max(0, Math.min(1, alpha[i]));
+        finalData[p] = rawData[p + 3] > 20 ? rawData[p] : srcData[p];
+        finalData[p + 1] = rawData[p + 3] > 20 ? rawData[p + 1] : srcData[p + 1];
+        finalData[p + 2] = rawData[p + 3] > 20 ? rawData[p + 2] : srcData[p + 2];
+        finalData[p + 3] = Math.round(a * 255);
+      }
+
+      outCtx.putImageData(new ImageData(finalData, width, height), 0, 0);
+      return outCvs;
+    }
+
+    function renderFinalBgOutput(srcCanvas, rawCutoutCanvas, showSuccessToast) {
+      const mode = document.getElementById('bgMode').value;
+      const opts = getBgRefineOptions();
+      const refinedCanvas = applyFeatherAndProtection(srcCanvas, rawCutoutCanvas, opts);
+
+      const finalW = refinedCanvas.width;
+      const finalH = refinedCanvas.height;
+      const outCvs = document.createElement('canvas');
+      outCvs.width = finalW;
+      outCvs.height = finalH;
+      const outCtx = outCvs.getContext('2d');
+
+      if (mode === 'white') {
+        outCtx.fillStyle = '#FFFFFF';
+        outCtx.fillRect(0, 0, finalW, finalH);
+      } else if (mode === 'black') {
+        outCtx.fillStyle = '#000000';
+        outCtx.fillRect(0, 0, finalW, finalH);
+      } else if (mode === 'gray') {
+        outCtx.fillStyle = '#F3F4F6';
+        outCtx.fillRect(0, 0, finalW, finalH);
+      }
+
+      outCtx.drawImage(refinedCanvas, 0, 0);
+
+      outCvs.toBlob(blob => {
+        if (!blob) {
+          setBgFeedback('bgErrorBox', 'error', currentLang === 'bn' ? 'আউটপুট PNG তৈরি করা যায়নি।' : 'Could not generate PNG output.');
+          return;
+        }
+        if (bgLastOutputUrl) URL.revokeObjectURL(bgLastOutputUrl);
+        bgLastOutputUrl = URL.createObjectURL(blob);
+
+        const afterImg = document.getElementById('baAfterImg');
+        afterImg.src = bgLastOutputUrl;
+
+        const section = document.getElementById('bgResultSection');
+        section.classList.add('visible');
+
+        const meta = document.getElementById('bgOutputMeta');
+        meta.textContent = `${finalW} × ${finalH} px • ${formatBytes(blob.size)}${bgLastEngineLabel ? ' • ' + bgLastEngineLabel : ''}`;
+
+        if (showSuccessToast) {
+          showToast(currentLang === 'bn' ? 'রিফাইনমেন্ট সফলভাবে প্রয়োগ হয়েছে।' : 'Refinement applied to preview.');
+        }
+      }, 'image/png');
+    }
+
+    function applyBgRefinement() {
+      if (!bgCachedSrcCanvas || !bgCachedRawCutoutCanvas) {
+        showToast(currentLang === 'bn' ? 'প্রথমে একটি ছবি প্রসেস করুন।' : 'Process an image first to apply refinement.');
+        return;
+      }
+      renderFinalBgOutput(bgCachedSrcCanvas, bgCachedRawCutoutCanvas, true);
+    }
+
+    function resetBgRefinement() {
+      document.getElementById('optGuardHands').checked = true;
+      document.getElementById('optKeepHair').checked = true;
+      document.getElementById('optCleanArtifacts').checked = true;
+      document.getElementById('optSafeResizeLarge').checked = true;
+      document.getElementById('optFeather').value = '1';
+      document.getElementById('featherVal').textContent = '1 px';
+      if (bgCachedSrcCanvas && bgCachedRawCutoutCanvas) {
+        renderFinalBgOutput(bgCachedSrcCanvas, bgCachedRawCutoutCanvas, true);
+      }
+    }
+
+    function downloadBgCutout() {
+      if (!bgLastOutputUrl) {
+        showToast(currentLang === 'bn' ? 'ডাউনলোড করার মতো কোনো কাটআউট নেই।' : 'No processed cutout available to download yet.');
+        return;
+      }
+      const mode = document.getElementById('bgMode').value;
+      const a = document.createElement('a');
+      a.href = bgLastOutputUrl;
+      a.download = `livetool-cutout-${mode}.png`;
+      a.click();
+    }
+
+    // High-Resolution Edge-Preserving Guided Filter Alpha Matting with optional hand/hair/artifact preservation
+    function refineAlphaMatteWithGuidedFilter(rgbData, rawMaskData, width, height, opts) {
+      const total = width * height;
+      const gray = new Float32Array(total);
+      const alpha = new Float32Array(total);
+      const guardHands = !opts || opts.guardHands !== false;
+      const keepHair = !opts || opts.keepHair !== false;
+      const cleanArtifacts = !opts || opts.cleanArtifacts !== false;
+
+      for (let i = 0; i < total; i++) {
+        const p = i * 4;
+        const r = rgbData[p];
+        const g = rgbData[p + 1];
+        const b = rgbData[p + 2];
+        gray[i] = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
+
+        const rawProb = (rawMaskData[p + 3] !== undefined ? rawMaskData[p + 3] : rawMaskData[p]) / 255.0;
+        const skin = guardHands && isSkinToneRgb(r, g, b);
+        const lowTh = keepHair ? 0.05 : 0.12;
+        const highTh = keepHair ? 0.36 : 0.45;
+
+        if (rawProb > highTh || (skin && rawProb > 0.06)) {
+          alpha[i] = 1.0;
+        } else if (rawProb < lowTh) {
+          alpha[i] = 0.0;
+        } else {
+          const t = (rawProb - lowTh) / (highTh - lowTh);
+          alpha[i] = t * t * (3.0 - 2.0 * t);
+        }
+      }
+
+      function boxBlurFloat(src, w, h, radius) {
+        const dst = new Float32Array(w * h);
+        const temp = new Float32Array(w * h);
+        for (let y = 0; y < h; y++) {
+          let sum = 0;
+          const yOffset = y * w;
+          for (let k = -radius; k <= radius; k++) {
+            sum += src[yOffset + Math.min(w - 1, Math.max(0, k))];
+          }
+          dst[yOffset] = sum / (2 * radius + 1);
+          for (let x = 1; x < w; x++) {
+            sum += src[yOffset + Math.min(w - 1, x + radius)] - src[yOffset + Math.max(0, x - radius - 1)];
+            dst[yOffset + x] = sum / (2 * radius + 1);
+          }
+        }
+        for (let x = 0; x < w; x++) {
+          let sum = 0;
+          for (let k = -radius; k <= radius; k++) {
+            sum += dst[Math.min(h - 1, Math.max(0, k)) * w + x];
+          }
+          temp[x] = sum / (2 * radius + 1);
+          for (let y = 1; y < h; y++) {
+            sum += dst[Math.min(h - 1, y + radius) * w + x] - dst[Math.max(0, y - radius - 1) * w + x];
+            temp[y * w + x] = sum / (2 * radius + 1);
+          }
+        }
+        return temp;
+      }
+
+      const r = Math.max(2, Math.min(5, Math.round(width / 360)));
+      const eps = 0.0006;
+      const meanI = boxBlurFloat(gray, width, height, r);
+      const meanP = boxBlurFloat(alpha, width, height, r);
+
+      const II = new Float32Array(total);
+      const IP = new Float32Array(total);
+      for (let i = 0; i < total; i++) {
+        II[i] = gray[i] * gray[i];
+        IP[i] = gray[i] * alpha[i];
+      }
+      const meanII = boxBlurFloat(II, width, height, r);
+      const meanIP = boxBlurFloat(IP, width, height, r);
+
+      const a = new Float32Array(total);
+      const b = new Float32Array(total);
+      for (let i = 0; i < total; i++) {
+        const varI = meanII[i] - meanI[i] * meanI[i];
+        const covIP = meanIP[i] - meanI[i] * meanP[i];
+        a[i] = covIP / (varI + eps);
+        b[i] = meanP[i] - a[i] * meanI[i];
+      }
+      const meanA = boxBlurFloat(a, width, height, r);
+      const meanB = boxBlurFloat(b, width, height, r);
+
+      const refinedAlpha = new Float32Array(total);
+      for (let i = 0; i < total; i++) {
+        let val = meanA[i] * gray[i] + meanB[i];
+        if (val < 0.05) val = 0;
+        else if (val > 0.75) val = 1.0;
+        else {
+          const t = (val - 0.05) / (0.75 - 0.05);
+          val = t * t * (3.0 - 2.0 * t);
+        }
+        refinedAlpha[i] = val;
+      }
+
+      if (cleanArtifacts) {
+        const visited = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        const components = [];
+        for (let i = 0; i < total; i++) {
+          if (refinedAlpha[i] > 0.15 && visited[i] === 0) {
+            let head = 0, tail = 0;
+            queue[tail++] = i;
+            visited[i] = 1;
+            const compPixels = [i];
+            let hasSkin = false;
+            while (head < tail) {
+              const curr = queue[head++];
+              const p = curr * 4;
+              if (guardHands && !hasSkin && isSkinToneRgb(rgbData[p], rgbData[p + 1], rgbData[p + 2])) hasSkin = true;
+              const cx = curr % width;
+              const cy = Math.floor(curr / width);
+              const neighbors = [
+                cy > 0 ? (cy - 1) * width + cx : -1,
+                cy < height - 1 ? (cy + 1) * width + cx : -1,
+                cx > 0 ? cy * width + (cx - 1) : -1,
+                cx < width - 1 ? cy * width + (cx + 1) : -1
+              ];
+              for (let n = 0; n < 4; n++) {
+                const next = neighbors[n];
+                if (next >= 0 && visited[next] === 0 && refinedAlpha[next] > 0.15) {
+                  visited[next] = 1;
+                  queue[tail++] = next;
+                  compPixels.push(next);
+                }
+              }
+            }
+            components.push({ pixels: compPixels, hasSkin, size: compPixels.length });
+          }
+        }
+        let maxCompSize = 0;
+        for (let c = 0; c < components.length; c++) {
+          if (components[c].size > maxCompSize) maxCompSize = components[c].size;
+        }
+        const minKeepSize = Math.max(40, maxCompSize * 0.005);
+        for (let c = 0; c < components.length; c++) {
+          if (components[c].size < minKeepSize && !components[c].hasSkin) {
+            const pixels = components[c].pixels;
+            for (let k = 0; k < pixels.length; k++) refinedAlpha[pixels[k]] = 0;
+          }
+        }
+      }
+
+      const borderSamples = [];
+      const stepX = Math.max(1, Math.floor(width / 30));
+      const stepY = Math.max(1, Math.floor(height / 30));
+      for (let x = 0; x < width; x += stepX) {
+        const iTop = x * 4;
+        borderSamples.push([rgbData[iTop], rgbData[iTop + 1], rgbData[iTop + 2]]);
+        const iBot = ((height - 1) * width + x) * 4;
+        borderSamples.push([rgbData[iBot], rgbData[iBot + 1], rgbData[iBot + 2]]);
+      }
+      for (let y = 0; y < height; y += stepY) {
+        const iLeft = y * width * 4;
+        borderSamples.push([rgbData[iLeft], rgbData[iLeft + 1], rgbData[iLeft + 2]]);
+        const iRight = (y * width + (width - 1)) * 4;
+        borderSamples.push([rgbData[iRight], rgbData[iRight + 1], rgbData[iRight + 2]]);
+      }
+      let bgR = 0, bgG = 0, bgB = 0;
+      for (let i = 0; i < borderSamples.length; i++) {
+        bgR += borderSamples[i][0]; bgG += borderSamples[i][1]; bgB += borderSamples[i][2];
+      }
+      bgR /= borderSamples.length; bgG /= borderSamples.length; bgB /= borderSamples.length;
+
+      const outputData = new Uint8ClampedArray(total * 4);
+      for (let i = 0; i < total; i++) {
+        const p = i * 4;
+        const al = refinedAlpha[i];
+        if (al <= 0.01) {
+          outputData[p] = outputData[p + 1] = outputData[p + 2] = outputData[p + 3] = 0;
+        } else if (al >= 0.99) {
+          outputData[p] = rgbData[p];
+          outputData[p + 1] = rgbData[p + 1];
+          outputData[p + 2] = rgbData[p + 2];
+          outputData[p + 3] = 255;
+        } else {
+          outputData[p] = Math.max(0, Math.min(255, (rgbData[p] - (1 - al) * bgR) / al));
+          outputData[p + 1] = Math.max(0, Math.min(255, (rgbData[p + 1] - (1 - al) * bgG) / al));
+          outputData[p + 2] = Math.max(0, Math.min(255, (rgbData[p + 2] - (1 - al) * bgB) / al));
+          outputData[p + 3] = Math.round(al * 255);
+        }
+      }
+      return outputData;
+    }
+
+    async function loadFileToOptimizedCanvas(file, allowResize) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await new Promise((res, rej) => {
+          img.onload = res;
+          img.onerror = () => rej(new Error('Image decode failed'));
+        });
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        const maxSide = 2200;
+        let resized = false;
+        if (allowResize && Math.max(w, h) > maxSide) {
+          const scale = maxSide / Math.max(w, h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+          resized = true;
+        }
+        const cvs = document.createElement('canvas');
+        cvs.width = w;
+        cvs.height = h;
+        const ctx = cvs.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        return { canvas: cvs, resized };
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function runBgRemover() {
+      const file = document.getElementById('bgFile').files[0];
+      if (!file) {
+        setBgFeedback('bgErrorBox', 'warn', currentLang === 'bn' ? 'দয়া করে প্রথমে একটি ছবি নির্বাচন করুন।' : 'Please select an image file first.');
+        return;
+      }
+      if (!file.type || !file.type.startsWith('image/')) {
+        setBgFeedback('bgErrorBox', 'error', currentLang === 'bn' ? 'অসমর্থিত ফাইল ফরম্যাট। JPG, PNG বা WebP ব্যবহার করুন।' : 'Unsupported file format. Please choose a JPG, PNG, or WebP image.');
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        setBgFeedback('bgErrorBox', 'error', currentLang === 'bn'
+          ? `ফাইলটি ২০ MB-এর বেশি (${formatBytes(file.size)})। ব্রাউজার ক্র্যাশ এড়াতে ছোট ছবি নির্বাচন করুন।`
+          : `Image exceeds 20 MB (${formatBytes(file.size)}). Please choose a smaller file to prevent browser memory errors.`);
+        return;
+      }
+
+      const btn = document.getElementById('btnRunBg');
+      const opts = getBgRefineOptions();
+      setBgFeedback('bgErrorBox', '', '');
+      btn.disabled = true;
+      btn.textContent = currentLang === 'bn' ? 'প্রসেসিং হচ্ছে…' : 'Processing…';
+      setBgProgress(true, 8, currentLang === 'bn' ? 'ছবি প্রস্তুত করা হচ্ছে…' : 'Preparing image…');
+
+      try {
+        const { canvas: srcCanvas, resized } = await loadFileToOptimizedCanvas(file, opts.safeResizeLarge);
+        bgCachedSrcCanvas = srcCanvas;
+
+        if (resized) {
+          setBgFeedback('bgFileNotice', 'info', currentLang === 'bn'
+            ? `বড় ছবি নিরাপদে ${srcCanvas.width}×${srcCanvas.height}px-এ অপটিমাইজ করা হয়েছে।`
+            : `Large image safely optimized to ${srcCanvas.width}×${srcCanvas.height}px for smooth browser processing.`);
+        }
+
+        const srcBlob = await new Promise(resolve => srcCanvas.toBlob(resolve, 'image/png'));
+        if (bgLastBeforeUrl) URL.revokeObjectURL(bgLastBeforeUrl);
+        bgLastBeforeUrl = URL.createObjectURL(srcBlob);
+        document.getElementById('baBeforeImg').src = bgLastBeforeUrl;
+
+        let rawCutoutCanvas = null;
+
+        // TIER 1: Neural RMBG (@imgly/background-removal)
+        try {
+          setBgProgress(true, 18, currentLang === 'bn' ? 'নিউরাল এআই ইঞ্জিন লোড হচ্ছে…' : 'Loading neural matting engine…');
+          const remover = await getAdvancedBgRemover();
+          if (remover) {
+            const cutoutBlob = await remover(srcBlob, {
+              progress: (key, current, total) => {
+                if (total > 0) {
+                  const pct = 20 + Math.round((current / total) * 70);
+                  setBgProgress(true, Math.min(92, pct), currentLang === 'bn' ? 'ব্যাকগ্রাউন্ড আলাদা করা হচ্ছে…' : 'Isolating subject edges…');
+                }
+              }
+            });
+            if (cutoutBlob) {
+              const cUrl = URL.createObjectURL(cutoutBlob);
+              try {
+                const cutoutImg = new Image();
+                cutoutImg.src = cUrl;
+                await new Promise((res, rej) => { cutoutImg.onload = res; cutoutImg.onerror = rej; });
+                const cCvs = document.createElement('canvas');
+                cCvs.width = srcCanvas.width;
+                cCvs.height = srcCanvas.height;
+                cCvs.getContext('2d').drawImage(cutoutImg, 0, 0, srcCanvas.width, srcCanvas.height);
+                rawCutoutCanvas = cCvs;
+                bgLastEngineLabel = 'Neural Matting';
+              } finally {
+                URL.revokeObjectURL(cUrl);
+              }
+            }
+          }
+        } catch (sotaErr) {
+          console.warn('SOTA RMBG fallback to Guided Filter:', sotaErr);
+        }
+
+        // TIER 2: MediaPipe + Guided Filter Matting fallback
+        if (!rawCutoutCanvas) {
+          setBgProgress(true, 55, currentLang === 'bn' ? 'গাইডেড ফিল্টার ফলব্যাক চলছে…' : 'Running guided-filter fallback…');
+          const width = srcCanvas.width;
+          const height = srcCanvas.height;
+          let segmentationMask = null;
+          try {
+            const segmenter = await getSelfieSegmenter();
+            if (segmenter) {
+              await new Promise((resolve, reject) => {
+                const timer = setTimeout(() => resolve(), 9000);
+                segmenter.onResults((results) => {
+                  clearTimeout(timer);
+                  if (results && results.segmentationMask) segmentationMask = results.segmentationMask;
+                  resolve();
+                });
+                segmenter.send({ image: srcCanvas }).catch(reject);
+              });
+            }
+          } catch (modelErr) {
+            console.warn('MediaPipe fallback:', modelErr);
+          }
+
+          const srcImgData = srcCanvas.getContext('2d').getImageData(0, 0, width, height);
+          let refinedCutoutData;
+          if (segmentationMask) {
+            const maskCvs = document.createElement('canvas');
+            maskCvs.width = width;
+            maskCvs.height = height;
+            const maskCtx = maskCvs.getContext('2d');
+            maskCtx.drawImage(segmentationMask, 0, 0, width, height);
+            const rawMaskData = maskCtx.getImageData(0, 0, width, height).data;
+            refinedCutoutData = refineAlphaMatteWithGuidedFilter(srcImgData.data, rawMaskData, width, height, opts);
+            bgLastEngineLabel = 'MediaPipe Guided Filter';
+          } else {
+            const data = srcImgData.data;
+            const totalPixels = width * height;
+            const borderSamples = [];
+            const stepX = Math.max(1, Math.floor(width / 30));
+            const stepY = Math.max(1, Math.floor(height / 30));
+            for (let x = 0; x < width; x += stepX) {
+              const iTop = x * 4;
+              borderSamples.push([data[iTop], data[iTop + 1], data[iTop + 2]]);
+              const iBot = ((height - 1) * width + x) * 4;
+              borderSamples.push([data[iBot], data[iBot + 1], data[iBot + 2]]);
+            }
+            for (let y = 0; y < height; y += stepY) {
+              const iLeft = y * width * 4;
+              borderSamples.push([data[iLeft], data[iLeft + 1], data[iLeft + 2]]);
+              const iRight = (y * width + (width - 1)) * 4;
+              borderSamples.push([data[iRight], data[iRight + 1], data[iRight + 2]]);
+            }
+            let sumR = 0, sumG = 0, sumB = 0;
+            for (let i = 0; i < borderSamples.length; i++) {
+              sumR += borderSamples[i][0]; sumG += borderSamples[i][1]; sumB += borderSamples[i][2];
+            }
+            const bgR = sumR / borderSamples.length, bgG = sumG / borderSamples.length, bgB = sumB / borderSamples.length;
+            refinedCutoutData = new Uint8ClampedArray(data.length);
+            for (let i = 0; i < totalPixels; i++) {
+              const p = i * 4;
+              const r = data[p], g = data[p + 1], b = data[p + 2];
+              const dr = r - bgR, dg = g - bgG, db = b - bgB;
+              const dist = Math.sqrt(0.299 * dr * dr + 0.587 * dg * dg + 0.114 * db * db);
+              refinedCutoutData[p] = r; refinedCutoutData[p + 1] = g; refinedCutoutData[p + 2] = b;
+              if (dist < 28) refinedCutoutData[p + 3] = 0;
+              else if (dist > 55) refinedCutoutData[p + 3] = 255;
+              else refinedCutoutData[p + 3] = Math.round(((dist - 28) / (55 - 28)) * 255);
+            }
+            bgLastEngineLabel = 'Edge Color Fallback';
+          }
+
+          const cCvs = document.createElement('canvas');
+          cCvs.width = width;
+          cCvs.height = height;
+          cCvs.getContext('2d').putImageData(new ImageData(refinedCutoutData, width, height), 0, 0);
+          rawCutoutCanvas = cCvs;
+        }
+
+        bgCachedRawCutoutCanvas = rawCutoutCanvas;
+        setBgProgress(true, 96, currentLang === 'bn' ? 'প্রিভিউ তৈরি হচ্ছে…' : 'Rendering Before/After preview…');
+        renderFinalBgOutput(srcCanvas, rawCutoutCanvas, false);
+        updateBgComparisonSlider(50);
+        document.getElementById('bgBaRange').value = '50';
+        setBgProgress(true, 100, currentLang === 'bn' ? 'সম্পন্ন!' : 'Done!');
+        setTimeout(() => setBgProgress(false, 0, ''), 900);
+      } catch (err) {
+        console.error('BG Removal error:', err);
+        setBgProgress(false, 0, '');
+        setBgFeedback('bgErrorBox', 'error', currentLang === 'bn'
+          ? 'ব্যাকগ্রাউন্ড রিমুভ করা যায়নি। ছোট আকারের JPG বা PNG ছবি দিয়ে আবার চেষ্টা করুন।'
+          : 'Background removal failed in this browser session. Please try a smaller JPG or PNG image.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = TOOL_DATA[currentLang].btnRunBg;
+      }
+    }
+    
+  </script>
+</body>
+</html>
